@@ -1,0 +1,20 @@
+# Kredensial database (commit koneksi.example.php sebagai template)
+config/koneksi.php
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Log, upload, backup
+*.log
+uploads/
+backup/
+
+vendor/
+node_modules/
+
+*.sqlite
+*.db
+backup/*.sql
