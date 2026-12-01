@@ -1,6 +1,7 @@
 
-CREATE DATABASE IF NOT EXISTS db_keuangan CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE db_keuangan;
+-- Database dibuat lewat phpMyAdmin / panel hosting (collation: utf8mb4_general_ci),
+-- lalu PILIH database tersebut sebelum meng-import file ini.
+-- Catatan: file ini menghapus (DROP) dan membuat ulang tabel, jadi data lama akan hilang.
 
 DROP TABLE IF EXISTS transaksi;
 DROP TABLE IF EXISTS kategori;
@@ -37,11 +38,11 @@ CREATE TABLE transaksi (
     REFERENCES pengguna(id) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- Login awal 
+-- Login awal (WAJIB ganti password admin setelah hosting)
 --   admin / admin123  -> role admin (kelola kategori & pengguna)
 --   user  / password  -> role user  (pengguna biasa, hanya data sendiri)
 INSERT INTO pengguna (username, password, nama, role) VALUES
-('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Administrator', 'admin'),
+('admin', '$2y$10$h3MPvvsNwLijNQc/uy4tw.4e48HT9CX22zQJHgEqC81vAan7CvXMS', 'Administrator', 'admin'),
 ('user', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Pengguna Biasa', 'user');
 
 INSERT INTO kategori (nama, jenis) VALUES

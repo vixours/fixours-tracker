@@ -1,4 +1,7 @@
 <?php
+// Samakan zona waktu dengan WIB (server hosting biasanya memakai UTC)
+date_default_timezone_set('Asia/Jakarta');
+
 require_once __DIR__ . '/../config/koneksi.php';
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -59,7 +62,10 @@ function eksekusi($sql, $types = '', $params = [])
 {
     $stmt = mysqli_prepare(koneksi(), $sql);
     if (!$stmt) {
-        die('Query error: ' . mysqli_error(koneksi()));
+        // Detail error hanya masuk log server, tidak ditampilkan ke pengunjung
+        error_log('Query error: ' . mysqli_error(koneksi()));
+        http_response_code(500);
+        die('Terjadi kesalahan pada database.');
     }
     if ($types !== '') {
         mysqli_stmt_bind_param($stmt, $types, ...$params);

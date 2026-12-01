@@ -1,0 +1,2 @@
+# Kredensial database untuk hosting (jangan pernah di-commit)
+config/koneksi.local.php
