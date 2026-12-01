@@ -46,3 +46,8 @@ input[type=text], input[type=password], input[type=date], input[type=number], se
 .login-box { width: 100%; max-width: 360px; }
 .login-box .btn { width: 100%; margin-top: 16px; }
 .tengah { text-align: center; margin: 16px 0 0; }
+.tabel-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 600px) {
+  .container { padding: 0 10px; }
+  th, td { padding: 8px 6px; font-size: 13px; }
+}

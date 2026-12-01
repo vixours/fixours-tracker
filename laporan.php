@@ -71,27 +71,29 @@ $bulanan = rekap_bulanan($tahun);
         <div><label>Tahun</label><input type="number" name="tahun" value="<?= $tahun ?>" min="2000" max="2100"></div>
         <div class="aksi-form"><button class="btn" type="submit">Tampilkan</button></div>
     </form>
-    <table>
-        <thead><tr><th>Bulan</th><th class="kanan">Pemasukan</th><th class="kanan">Pengeluaran</th><th class="kanan">Selisih</th></tr></thead>
-        <tbody>
-        <?php $sum_in = 0; $sum_out = 0;
-        foreach ($bulanan as $b => $v):
-            $sum_in += $v['pemasukan'];
-            $sum_out += $v['pengeluaran'];
-            $sel = $v['pemasukan'] - $v['pengeluaran']; ?>
-            <tr>
-                <td><?= e(nama_bulan($b)) ?></td>
-                <td class="kanan"><?= rupiah($v['pemasukan']) ?></td>
-                <td class="kanan"><?= rupiah($v['pengeluaran']) ?></td>
-                <td class="kanan <?= $sel >= 0 ? 'plus' : 'minus' ?>"><?= ($sel < 0 ? '-' : '') . rupiah(abs($sel)) ?></td>
-            </tr>
-        <?php endforeach; ?>
-        </tbody>
-        <tfoot>
-            <?php $sel_tot = $sum_in - $sum_out; ?>
-            <tr><td>Total</td><td class="kanan"><?= rupiah($sum_in) ?></td><td class="kanan"><?= rupiah($sum_out) ?></td>
-                <td class="kanan <?= $sel_tot >= 0 ? 'plus' : 'minus' ?>"><?= ($sel_tot < 0 ? '-' : '') . rupiah(abs($sel_tot)) ?></td></tr>
-        </tfoot>
-    </table>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Bulan</th><th class="kanan">Pemasukan</th><th class="kanan">Pengeluaran</th><th class="kanan">Selisih</th></tr></thead>
+            <tbody>
+            <?php $sum_in = 0; $sum_out = 0;
+            foreach ($bulanan as $b => $v):
+                $sum_in += $v['pemasukan'];
+                $sum_out += $v['pengeluaran'];
+                $sel = $v['pemasukan'] - $v['pengeluaran']; ?>
+                <tr>
+                    <td><?= e(nama_bulan($b)) ?></td>
+                    <td class="kanan"><?= rupiah($v['pemasukan']) ?></td>
+                    <td class="kanan"><?= rupiah($v['pengeluaran']) ?></td>
+                    <td class="kanan <?= $sel >= 0 ? 'plus' : 'minus' ?>"><?= ($sel < 0 ? '-' : '') . rupiah(abs($sel)) ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+            <tfoot>
+                <?php $sel_tot = $sum_in - $sum_out; ?>
+                <tr><td>Total</td><td class="kanan"><?= rupiah($sum_in) ?></td><td class="kanan"><?= rupiah($sum_out) ?></td>
+                    <td class="kanan <?= $sel_tot >= 0 ? 'plus' : 'minus' ?>"><?= ($sel_tot < 0 ? '-' : '') . rupiah(abs($sel_tot)) ?></td></tr>
+            </tfoot>
+        </table>
+        </div>
 </div>
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
