@@ -2,6 +2,12 @@
 // Samakan zona waktu dengan WIB (server hosting biasanya memakai UTC)
 date_default_timezone_set('Asia/Jakarta');
 
+// Tampung output di buffer supaya header()/redirect tetap bisa dipakai setelah
+// HTML (navbar dll.) tercetak. Hosting biasanya output_buffering=0, Laragon 4096.
+if (ob_get_level() === 0) {
+    ob_start();
+}
+
 require_once __DIR__ . '/../config/koneksi.php';
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -22,7 +28,19 @@ function rupiah($angka)
 
 function redirect($url)
 {
-    header('Location: ' . $url);
+    if (!headers_sent()) {
+        // Buang output yang sudah tertampung agar tidak ikut terkirim
+        while (ob_get_level() > 0) {
+            ob_end_clean();
+        }
+        header('Location: ' . $url);
+        exit;
+    }
+    // Cadangan: header sudah terlanjur terkirim, pakai redirect via HTML/JS
+    $u = htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
+    echo '<meta http-equiv="refresh" content="0;url=' . $u . '">'
+       . '<script>location.replace(' . json_encode($url) . ');</script>'
+       . '<p>Mengalihkan... <a href="' . $u . '">klik di sini</a> jika tidak otomatis.</p>';
     exit;
 }
 
