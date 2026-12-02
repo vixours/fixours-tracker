@@ -1,6 +1,9 @@
 <?php
+// Proses hapus SEBELUM ada output HTML, supaya redirect() tidak bergantung pada output buffering
+require_once __DIR__ . '/includes/functions.php';
+wajib_login();
+
 $judul = 'Transaksi';
-require_once __DIR__ . '/includes/header.php';
 
 // Hapus transaksi (POST)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['aksi'] ?? '') === 'hapus') {
@@ -38,6 +41,9 @@ foreach ($daftar as $t) {
         $total_out += $t['jumlah'];
     }
 }
+
+// Baru setelah semua proses selesai, tampilkan HTML
+require_once __DIR__ . '/includes/header.php';
 ?>
 <div class="baris-judul">
     <h1>Transaksi</h1>

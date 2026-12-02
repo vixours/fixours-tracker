@@ -2,11 +2,9 @@
 // Samakan zona waktu dengan WIB (server hosting biasanya memakai UTC)
 date_default_timezone_set('Asia/Jakarta');
 
-// Tampung output di buffer supaya header()/redirect tetap bisa dipakai setelah
-// HTML (navbar dll.) tercetak. Hosting biasanya output_buffering=0, Laragon 4096.
-if (ob_get_level() === 0) {
-    ob_start();
-}
+// Tampung output di buffer sendiri (selalu, walau hosting sudah punya buffer)
+// supaya header()/redirect tetap bisa dipakai setelah HTML tercetak.
+ob_start();
 
 require_once __DIR__ . '/../config/koneksi.php';
 
@@ -19,6 +17,16 @@ if (session_status() === PHP_SESSION_NONE) {
 function e($teks)
 {
     return htmlspecialchars((string) $teks, ENT_QUOTES, 'UTF-8');
+}
+
+// Pengganti mb_strlen: tetap jalan walau ekstensi mbstring tidak aktif di hosting
+function panjang_teks($teks)
+{
+    $teks = (string) $teks;
+    if (function_exists('mb_strlen')) {
+        return mb_strlen($teks, 'UTF-8');
+    }
+    return (int) preg_match_all('/./us', $teks);
 }
 
 function rupiah($angka)
@@ -206,7 +214,7 @@ function validasi_pengguna($data, $id = 0)
             $error['username'] = 'Username sudah dipakai.';
         }
     }
-    if ($nama === '' || mb_strlen($nama) > 80) {
+    if ($nama === '' || panjang_teks($nama) > 80) {
         $error['nama'] = 'Nama wajib diisi (maksimal 80 karakter).';
     }
     if (!in_array($data['role'] ?? '', ['admin', 'user'], true)) {
@@ -326,7 +334,7 @@ function validasi_kategori($nama, $jenis, $id = 0)
     $nama = trim($nama);
     if ($nama === '') {
         $error['nama'] = 'Nama kategori wajib diisi.';
-    } elseif (mb_strlen($nama) < 3 || mb_strlen($nama) > 50) {
+    } elseif (panjang_teks($nama) < 3 || panjang_teks($nama) > 50) {
         $error['nama'] = 'Nama kategori 3-50 karakter.';
     }
     if (!in_array($jenis, ['pemasukan', 'pengeluaran'], true)) {
@@ -405,7 +413,7 @@ function validasi_transaksi($data)
     $ket = trim($data['keterangan'] ?? '');
     if ($ket === '') {
         $error['keterangan'] = 'Keterangan wajib diisi.';
-    } elseif (mb_strlen($ket) > 150) {
+    } elseif (panjang_teks($ket) > 150) {
         $error['keterangan'] = 'Keterangan maksimal 150 karakter.';
     }
     return $error;

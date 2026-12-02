@@ -1,6 +1,9 @@
 <?php
+// Proses form SEBELUM ada output HTML, supaya redirect() tidak bergantung pada output buffering
+require_once __DIR__ . '/includes/functions.php';
+wajib_login();
+
 $judul = 'Form Transaksi';
-require_once __DIR__ . '/includes/header.php';
 
 $id = isset($_GET['id']) && ctype_digit($_GET['id']) ? (int) $_GET['id'] : 0;
 $data = ['kategori_id' => '', 'tanggal' => date('Y-m-d'), 'jumlah' => '', 'keterangan' => ''];
@@ -48,6 +51,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $kategori = semua_kategori();
+
+// Baru setelah semua proses selesai, tampilkan HTML
+require_once __DIR__ . '/includes/header.php';
 ?>
 <h1><?= $id ? 'Ubah' : 'Tambah' ?> Transaksi</h1>
 <div class="kartu form-lebar">
